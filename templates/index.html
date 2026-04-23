@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviatrix Runbook Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Aviatrix Runbook Generator</h1>
+        <p>Fill in the details below to generate a troubleshooting runbook.</p>
+        <form action="/generate" method="POST">
+            <div class="form-group">
+                <label>Gateway Name</label>
+                <input type="text" name="gateway_name" placeholder="e.g. gw-us-east-prod" required>
+            </div>
+            <div class="form-group">
+                <label>Region</label>
+                <input type="text" name="region" placeholder="e.g. us-east-1" required>
+            </div>
+            <div class="form-group">
+                <label>Cloud Provider</label>
+                <select name="cloud_provider">
+                    <option value="AWS">AWS</option>
+                    <option value="Azure">Azure</option>
+                    <option value="GCP">GCP</option>
+                    <option value="OCI">OCI</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Issue Type</label>
+                <select name="issue_type">
+                    <option value="gateway_down">Gateway Down</option>
+                    <option value="connectivity_issue">Connectivity Issue</option>
+                    <option value="peering_issue">Peering Issue</option>
+                    <option value="high_latency">High Latency</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Severity</label>
+                <select name="severity">
+                    <option value="P1 - Critical">P1 - Critical</option>
+                    <option value="P2 - High">P2 - High</option>
+                    <option value="P3 - Medium">P3 - Medium</option>
+                    <option value="P4 - Low">P4 - Low</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Reported By</label>
+                <input type="text" name="reported_by" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <label>Issue Description</label>
+                <textarea name="description" rows="4" placeholder="Describe the issue..." required></textarea>
+            </div>
+            <button type="submit">Generate Runbook</button>
+        </form>
+    </div>
+</body>
+</html>
