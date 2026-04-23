@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Runbook</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="runbook">
+            <h1>Aviatrix Runbook - {{ data.issue_title }}</h1>
+            <div class="meta">
+                <span>Generated: {{ data.timestamp }}</span>
+            </div>
+            <div class="details">
+                <p><strong>Gateway:</strong> {{ data.gateway_name }}</p>
+                <p><strong>Region:</strong> {{ data.region }}</p>
+                <p><strong>Cloud Provider:</strong> {{ data.cloud_provider }}</p>
+                <p><strong>Severity:</strong> {{ data.severity }}</p>
+                <p><strong>Reported By:</strong> {{ data.reported_by }}</p>
+            </div>
+            <h2>Issue Description</h2>
+            <p>{{ data.description }}</p>
+            <h2>Troubleshooting Steps</h2>
+            <ol>
+            {% for step in data.steps %}
+                <li>{{ step }}</li>
+            {% endfor %}
+            </ol>
+            <div class="actions">
+                <a href="/download/{{ filename }}" class="btn">Download Runbook</a>
+                <a href="/" class="btn secondary">Generate Another</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
